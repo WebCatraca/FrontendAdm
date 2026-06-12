@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leitor QR Code - Web Catraca</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+
+            background: #f4f7fb;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+        /* ========================= */
+        /* SIDEBAR */
+        /* ========================= */
+
+        .sidebar {
+
+            width: 250px;
+            height: 100vh;
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            background: #0f172a;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 30px 20px;
+
+        }
+
+        .logo {
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            color: white;
+
+            font-size: 24px;
+            font-weight: bold;
+
+            margin-bottom: 45px;
+
+        }
+
+        .logo i {
+
+            color: #3b82f6;
+
+        }
+
+        .sidebar nav {
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+        }
+
+        .sidebar nav a {
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            transition: .25s;
+
+        }
+
+        .sidebar nav a:hover {
+
+            background: #1e40af;
+
+            color: white;
+
+        }
+
+        .sidebar nav a.active {
+
+            background: #2563eb;
+
+            color: white;
+
+        }
+
+        .sidebar button {
+
+            border: none;
+
+            background: #dc2626;
+
+            color: white;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            transition: .3s;
+
+        }
+
+        .sidebar button:hover {
+
+            background: #b91c1c;
+
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 700px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+
+            padding: 30px;
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #0f172a;
+
+            margin-bottom: 10px;
+
+        }
+
+        p {
+
+            text-align: center;
+
+            color: #64748b;
+
+            margin-bottom: 20px;
+
+        }
+
+        #reader {
+
+            width: 100%;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+        }
+
+        #status {
+
+            margin-top: 25px;
+
+            background: #f8fafc;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+            color: #2563eb;
+
+            word-break: break-word;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-door-open"></i>
+
+                <span>Web Catraca</span>
+
+            </div>
+
+            <nav>
+
+                <a  href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+                <a href="alunos.html">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Alunos</span>
+
+                </a>
+
+                <a href="cadastroAluno.html">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <span>Cadastrar</span>
+
+                </a>
+
+                <a class="active" href="leitorQr.html">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    <span>Leitor QR</span>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+        <button id="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Sair
+
+        </button>
+
+    </aside>
+
+    <div class="container">
+
+        <h1>🎥 Leitor QR Code</h1>
+
+        <p>
+
+            Aponte a câmera do notebook para o QR Code do aluno.
+
+        </p>
+
+        <div id="reader"></div>
+
+        <div id="status">
+
+            Aguardando leitura...
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let lendo = false;
+
+        function sucesso(texto) {
+
+            if (lendo) {
+
+                return;
+
+            }
+
+            lendo = true;
+
+            document.getElementById("status").textContent =
+                "QR Lido: " + texto;
+
+            enviarApi(texto);
+
+        }
+
+        async function enviarApi(texto) {
+
+            try {
+
+                let matricula;
+
+                try {
+
+                    const dados = JSON.parse(texto);
+
+                    matricula = dados.matricula;
+
+                } catch {
+
+                    matricula = texto;
+
+                }
+
+                const response = await fetch(
+
+                    "http://localhost:3000/catraca/validar",
+
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            matricula
+
+                        })
+
+                    }
+
+                );
+
+                const data = await response.json();
+
+                document.getElementById("status").textContent =
+                    data.mensagem;
+
+            }
+
+            catch (err) {
+
+                console.log(err);
+
+            }
+
+        }
+
+        const html5QrCode = new Html5Qrcode("reader");
+
+        html5QrCode.start(
+
+            {
+
+                facingMode: "environment"
+
+            },
+
+            {
+
+                fps: 10,
+
+                qrbox: 250
+
+            },
+
+            sucesso
+
+        );
+
+    </script>
+
+</body>
+
+</html>

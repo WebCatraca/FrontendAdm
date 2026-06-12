@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Catraca - Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-door-open"></i>
+
+                <span>Web Catraca</span>
+
+            </div>
+
+            <nav>
+
+                <a class="active" href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+                <a href="alunos.html">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Alunos</span>
+
+                </a>
+
+                <a href="cadastroAluno.html">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <span>Cadastrar</span>
+
+                    <a href="leitorQr.html">
+
+                        <i class="fa-solid fa-camera"></i>
+
+                        <span>Leitor QR</span>
+
+                    </a>
+
+            </nav>
+
+        </div>
+
+        <button id="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Sair
+
+        </button>
+
+    </aside>
+
+    <main>
+
+        <header>
+
+            <div>
+
+                <h1>Painel Administrativo</h1>
+
+                <p>Gerencie alunos e acompanhe os registros da catraca.</p>
+
+            </div>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2>Total de Alunos</h2>
+
+                <h1 id="totalAlunos">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                <h2>Entradas</h2>
+
+                <h1 id="entradas">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <h2>Saídas</h2>
+
+                <h1 id="saidas">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-user-check"></i>
+
+                <h2>Presentes</h2>
+
+                <h1 id="presentes">0</h1>
+
+            </div>
+
+        </section>
+
+        <section class="logs">
+
+            <div class="titulo">
+
+                <h2>Últimos Registros</h2>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Aluno</th>
+
+                        <th>Matrícula</th>
+
+                        <th>Tipo</th>
+
+                        <th>Data</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tbody">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

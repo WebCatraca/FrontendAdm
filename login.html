@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Catraca | Login Administrador</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left">
+
+            <h1>Web Catraca</h1>
+
+            <p>
+
+                Sistema inteligente para gerenciamento de acesso utilizando QR Code.
+
+            </p>
+
+            <i class="fa-solid fa-door-open"></i>
+
+        </div>
+
+        <div class="right">
+
+            <form id="loginForm">
+
+                <h2>Login Administrativo</h2>
+
+                <div class="inputBox">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email"
+                        required>
+
+                </div>
+
+                <div class="inputBox">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Senha"
+                        required>
+
+                </div>
+
+                <button type="submit">
+
+                    Entrar
+
+                </button>
+
+                <p id="response"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

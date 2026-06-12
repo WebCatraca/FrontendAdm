@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Aluno</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-door-open"></i>
+
+                <span>Web Catraca</span>
+
+            </div>
+
+            <nav>
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+                <a href="alunos.html">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Alunos</span>
+
+                </a>
+
+                <a class="active" href="cadastroAluno.html">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <span>Cadastrar</span>
+
+                </a>
+
+                <a href="leitorQr.html">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    <span>Leitor QR</span>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+        <button id="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Sair
+
+        </button>
+
+    </aside>
+
+    <main>
+
+        <header>
+
+            <div>
+
+                <h1>Cadastrar Novo Aluno</h1>
+
+                <p>Preencha os dados abaixo.</p>
+
+            </div>
+
+        </header>
+
+        <section class="logs">
+
+            <form id="formCadastro">
+
+                <div class="campo">
+
+                    <label>Nome</label>
+
+                    <input type="text" id="nome" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Email</label>
+
+                    <input type="email" id="email" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Curso</label>
+
+                    <input type="text" id="curso" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Senha</label>
+
+                    <input type="password" id="password" required>
+
+                </div>
+
+                <button id="btnCadastrar">
+
+                    Cadastrar Aluno
+
+                </button>
+
+            </form>
+
+            <p id="mensagem"></p>
+
+        </section>
+
+    </main>
+
+    <script src="cadastroAluno.js"></script>
+
+</body>
+
+</html>

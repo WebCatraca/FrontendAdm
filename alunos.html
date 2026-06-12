@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Catraca | Alunos</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-door-open"></i>
+
+                <span>Web Catraca</span>
+
+            </div>
+
+            <nav>
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+                <a class="active" href="alunos.html">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Alunos</span>
+
+                </a>
+
+                <a href="cadastroAluno.html">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <span>Cadastrar</span>
+
+                </a>
+
+                <a href="leitorQr.html">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    <span>Leitor QR</span>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+        <button id="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Sair
+
+        </button>
+
+    </aside>
+
+    <main>
+
+        <header>
+
+            <div>
+
+                <h1>Alunos Cadastrados</h1>
+
+                <p>Gerencie todos os alunos do sistema.</p>
+
+            </div>
+
+        </header>
+
+        <div class="logs">
+
+            <div
+                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:20px;flex-wrap:wrap;">
+
+                <input type="text" id="pesquisa" placeholder="Pesquisar aluno..." style="
+                        width:300px;
+                        padding:12px;
+                        border:1px solid #d1d5db;
+                        border-radius:10px;
+                        font-family:Poppins;
+                        outline:none;
+                    ">
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Nome</th>
+
+                        <th>Email</th>
+
+                        <th>Matrícula</th>
+
+                        <th>Curso</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tbody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="alunos.js"></script>
+
+</body>
+
+</html>
